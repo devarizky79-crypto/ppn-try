@@ -39,9 +39,18 @@ Run after `clean_template.py`. Simplifies the **Setting** sheet:
 - Helper columns are hidden. The refinery sheets' tanda-1 formulas are repointed to the new list;
   everything else is unchanged.
 
+## `update_max_volume.py`
+
+Run after `simplify_setting.py`. Turns the **Max Volume (MB)** label on CLP, BPP, BLG and TPPI
+sheets into a formula that reads Tabel MM (via the sheet's `Batasan Kilang` column), so the label
+always shows the same limit the 1s use. Crude that only pass pour point via CIB are capped at
+Setting B5 and get `, via CIB Only`. If Tabel MM has no number, the label stays empty.
+BPP `Max CD IV` / `Max CD V` read their own Tabel MM columns. MC (mix) sheets are not touched.
+
 ```bash
 python clean_template.py input/MyFile.xlsx output/MyFile_CLEAN.xlsx
 python simplify_setting.py output/MyFile_CLEAN.xlsx output/MyFile_SIMPLE.xlsx --cib-max 600
+python update_max_volume.py output/MyFile_SIMPLE.xlsx output/MyFile_FINAL.xlsx
 ```
 
 Needs `openpyxl` (`pip install openpyxl`).
